@@ -24,11 +24,13 @@ Window:AddToggle({
   Default = false,
   Callback = function(Value)
       _G.InfJump = Value
-      game:GetService("UserInputService").JumpRequest:Connect(function()
-          if _G.InfJump then
-              game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
-          end
-      end)
   end
 })
+
+-- ระบบ Infinite Jump แยกออกมาเพื่อให้ทำงานลื่นไหล
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if _G.InfJump then
+        game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+    end
+end)
 
