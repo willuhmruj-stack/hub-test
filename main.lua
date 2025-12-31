@@ -1,38 +1,40 @@
-local Lucid = loadstring(game:HttpGet("https://raw.githubusercontent.com/Viper-Script/Lucid-Lib/main/source.lua"))()
+local RedzLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/REDZHUB/RedzLibV2/main/source.lua"))()
 
-local Window = Lucid:CreateWindow({
-    Name = "WILLUHM HUB",
-    Subtitle = "Minimal Experience",
-    Color = Color3.fromRGB(45, 125, 255)
+local Window = RedzLib:MakeWindow({
+  Name = "WILLUHM HUB",
+  SubTitle = "Modern & Sleek",
+  SaveConfig = true,
+  ConfigFolder = "WilluhmConfig"
 })
 
-local MainTab = Window:CreateTab("Home")
-
-MainTab:CreateSection("Main Farm")
-
-MainTab:CreateToggle({
-    Name = "Auto Farm Level",
-    Description = "ฟาร์มเลเวลแบบนิ่งๆ",
-    CurrentValue = false,
-    Callback = function(Value)
-        _G.AutoFarm = Value
-        print("Farm Status:", Value)
-    end
+Window:AddTab({
+  Name = "Home",
+  Icon = "rbxassetid://4483362458"
 })
 
-MainTab:CreateSlider({
-    Name = "Walk Speed",
-    Range = {16, 200},
-    Increment = 1,
-    CurrentValue = 16,
-    Callback = function(Value)
-        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
-    end
+Window:AddSection("Main Farm")
+
+Window:AddToggle({
+  Name = "Auto Farm Level",
+  Default = false,
+  Callback = function(Value)
+      _G.AutoFarm = Value
+      print("Farm Status:", Value)
+  end
 })
 
-Lucid:Notify({
-    Title = "Script Loaded",
-    Content = "ยินดีต้อนรับสู่สคริปต์ของคุณ!",
-    Duration = 5
+Window:AddSlider({
+  Name = "Walk Speed",
+  Min = 16,
+  Max = 250,
+  Default = 16,
+  Color = Color3.fromRGB(255, 255, 255),
+  Increment = 1,
+  ValueName = "Speed",
+  Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+  end
 })
+
+RedzLib:SetTheme("Dark") -- หรือเปลี่ยนเป็น "Purple", "Blue" ตามชอบ
 
